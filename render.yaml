@@ -2,6 +2,7 @@ services:
   - type: web
     name: tikup-api
     runtime: node
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -13,11 +14,4 @@ services:
       - key: ADMIN_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: tikup-db
-          property: connectionString
-
-databases:
-  - name: tikup-db
-    databaseName: tikup
-    user: tikup
+        sync: false
