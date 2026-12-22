@@ -15,7 +15,5 @@ services:
         generateValue: true
       - key: ADMIN_LOGIN_KEY
         sync: false
-      - key: WEB_LOGIN_KEY
-        sync: false
       - key: DATABASE_URL
         sync: false

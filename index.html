@@ -4,16 +4,6 @@
 <title>TikUp cho nhà bán hàng</title>
 <meta name="description" content="TikUp là đội ngũ đồng hành cùng khách hàng, cung cấp giải pháp tháo gỡ điểm đau và ứng dụng AI vào thương mại điện tử để tối ưu vận hành, nâng cao hiệu quả kinh doanh.">
 <script>window.TIKUP_ENDPOINT='https://tikup-api.onrender.com/api/register';</script>
-<style>
-.site-lock{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:#121316;color:#fff}
-.site-lock[hidden]{display:none}.lock-card{width:min(420px,100%);background:#f5efeb;color:#121316;border-radius:24px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.lock-card h1{font-size:34px;margin:0 0 8px}.lock-card p{margin:0 0 20px;color:#686262}.lock-card label{display:grid;gap:8px;font-weight:700}
-.lock-card input{width:100%;border:1px solid #c9c0bc;border-radius:10px;padding:14px;font-size:18px}.lock-card button{width:100%;border:0;border-radius:10px;background:#ff2f68;color:#fff;font-weight:800;padding:14px;margin-top:14px;cursor:pointer}
-.lock-error{min-height:24px;color:#b20e3c;margin-top:10px!important}html.locked body>header,html.locked body>main,html.locked body>footer{visibility:hidden}
-</style>
-<script>
-document.documentElement.classList.add('locked');
-</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script>
 /* Máy tắt hiệu ứng: màn hình 1–100% chỉ tô màu, trang đứng yên tới khi người xem bấm "Bật chuyển động". */
@@ -733,34 +723,5 @@ window.startScene = async function({ canvas, motion }) {
   return api;
 }
 
-</script>
-
-<div class="site-lock" id="site-lock" hidden>
-  <div class="lock-card"><h1>TikUp</h1><p>Nhap key de mo trang.</p>
-    <label for="site-key">Key truy cap<input id="site-key" type="password" autocomplete="current-password"></label>
-    <p class="lock-error" id="site-lock-error" role="alert"></p>
-    <button id="site-enter" type="button">Mo trang</button>
-  </div>
-</div>
-<script>
-{
-const lock=document.getElementById('site-lock'),keyInput=document.getElementById('site-key'),error=document.getElementById('site-lock-error');
-async function openSite(){
-  const key=keyInput.value.trim();
-  if(!key){error.textContent='Nhap key truy cap.';return}
-  error.textContent='Dang kiem tra...';
-  try{
-    const r=await fetch('https://tikup-api.onrender.com/api/access',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({key})});
-    if(!r.ok)throw 0;
-    sessionStorage.setItem('tikup-web-key',key);lock.hidden=true;document.documentElement.classList.remove('locked');
-  }catch{error.textContent='Key khong dung.'}
-}
-if(sessionStorage.getItem('tikup-web-key')){
-  keyInput.value=sessionStorage.getItem('tikup-web-key');
-  openSite();
-}else lock.hidden=false;
-document.getElementById('site-enter').onclick=openSite;
-keyInput.onkeydown=e=>{if(e.key==='Enter')openSite()};
-}
 </script>
 </body></html>

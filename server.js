@@ -29,13 +29,6 @@ async function init() {
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-app.post('/api/access', (req, res) => {
-  const webKey = process.env.WEB_LOGIN_KEY;
-  const key = String(req.body.key || '').trim();
-  if (!webKey || key !== webKey) return res.status(401).json({ ok: false });
-  res.json({ ok: true });
-});
-
 app.post('/api/register', async (req, res) => {
   const name = String(req.body.ten || req.body.name || '').trim();
   const phone = String(req.body.sdt || req.body.tel || '').replace(/[\s.\-()]/g, '');
