@@ -13,5 +13,7 @@ services:
         value: https://nguyenduyduc1999gm-byte.github.io
       - key: ADMIN_KEY
         generateValue: true
+      - key: ADMIN_LOGIN_KEY
+        sync: false
       - key: DATABASE_URL
         sync: false

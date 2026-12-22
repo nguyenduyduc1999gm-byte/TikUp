@@ -51,7 +51,8 @@ app.post('/api/register', async (req, res) => {
 });
 
 app.get('/api/registrations', async (req, res) => {
-  if (!process.env.ADMIN_KEY || req.get('x-admin-key') !== process.env.ADMIN_KEY) {
+  const adminKey = process.env.ADMIN_LOGIN_KEY || process.env.ADMIN_KEY;
+  if (!adminKey || req.get('x-admin-key') !== adminKey) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
