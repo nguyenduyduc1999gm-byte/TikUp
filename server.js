@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
+const path = require('path');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -9,6 +10,11 @@ const allowedOrigin = process.env.FRONTEND_ORIGIN || 'https://nguyenduyduc1999gm
 app.use(cors({ origin: allowedOrigin }));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+
+app.get('/', (_req, res) => res.redirect('/TIKTOK.html#dang-ky'));
+app.get('/TIKTOK.html', (_req, res) => res.sendFile(path.join(__dirname, 'TIKTOK.html')));
+app.get('/index.html', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/admin.html', (_req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
